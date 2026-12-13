@@ -85,44 +85,15 @@ pricing:
   currency: AED
   unit: per month
   includes: Includes 1 legal entity and {documents} invoices or credit notes a month.
-  groups:
-    - title: If you need more
-      rows:
-        - label: Each additional legal entity
-          value: AED {additional} / month
-        - label: Each additional invoice or credit note
-          value: AED {extra}
   included:
     - Sending invoices and credit notes
     - E-invoices in the PINT AE format
     - Free testing in the sandbox
     - Support by email
-  note: >-
-    The {documents} included invoices or credit notes are shared across all your legal entities.
-    Testing in the sandbox is free. You pay only to send live. Prices exclude VAT. Volume pricing
-    for sending more invoices and credit notes is coming soon.
+  note: Testing in the sandbox is free. You pay only to send live. Prices exclude VAT.
   button: Subscribe
-  # The totals are worked out from the prices in src/_data/site.json; give only the counts.
-  examples:
-    title: What you would pay
-    note: Per month, excluding VAT.
-    list:
-      - label: 1 legal entity, {documents} invoices or credit notes
-        entities: 1
-        documents: 100
-        value: AED {total}
-      - label: 2 legal entities, {documents} invoices or credit notes
-        entities: 2
-        documents: 100
-        value: AED {total}
-      - label: 1 legal entity, 300 invoices or credit notes
-        entities: 1
-        documents: 300
-        value: AED {total}
-      - label: 3 legal entities, 250 invoices or credit notes
-        entities: 3
-        documents: 250
-        value: AED {total}
+  # Link to the pricing page (src/pricing.njk), which has every price and the calculator.
+  more: Full pricing and cost calculator
 faq:
   title: Frequently Asked Questions
   list:
@@ -149,7 +120,7 @@ faq:
         <a href="https://www.manager.io">Manager.io</a> is accounting software for small businesses.
         Its desktop and server editions are free. There is also a cloud edition, which is a flat fee
         for an unlimited number of businesses. The eInvoices.ae extension is
-        <a href="#pricing">priced separately</a>.
+        <a href="{pricing}">priced separately</a>.
     - question: What is the UAE eInvoicing mandate?
       answer: >-
         Businesses in the UAE have to exchange invoices as structured electronic documents instead of
@@ -169,7 +140,8 @@ faq:
     - question: Are there charges per invoice or credit note?
       answer: >-
         The monthly price covers {documents} invoices or credit notes, shared across all your legal
-        entities. Each further one in that month is AED {extra}. Only those you send live are counted;
+        entities. Each further one in that month is AED {extra}, and less once you send more than
+        1,000: see the <a href="{pricing}">pricing</a>. Only those you send live are counted;
         test e-invoices sent in the sandbox are not. There are no other fees.
     - question: What counts as a legal entity?
       answer: >-

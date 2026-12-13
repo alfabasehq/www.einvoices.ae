@@ -2,6 +2,7 @@
   "en": {
     "dir": "ltr",
     "home": "/",
+    "pricingPage": "/pricing/",
     "app": "https://app.einvoices.ae/",
     "other": "ar",
     "otherName": "العربية",
@@ -16,6 +17,7 @@
   "ar": {
     "dir": "rtl",
     "home": "/ar/",
+    "pricingPage": "/ar/pricing/",
     "app": "https://app.einvoices.ae/?lang=ar",
     "other": "en",
     "otherName": "English",

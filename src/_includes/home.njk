@@ -5,16 +5,14 @@ wide: true
 {#
     The home page. Its wording comes from the front matter of the page that uses this layout
     (src/index.njk in English, src/ar/index.njk in Arabic), so the two languages always have the same
-    structure. Text may hold HTML; "{price}", "{additional}", "{documents}" and "{extra}" in it become
-    the monthly price for the first legal entity, the monthly price for each further one, the
-    documents included across all of a customer's legal entities and the price of each further document
-    (site.json), and "{app}" the address of the app in this page's language (strings.json).
+    structure. See fill.njk for the placeholders the wording may hold.
 
     The buttons open the app, where a customer signs in, subscribes and enrols legal entities. They
     read cta.button, except the one on the price card (pricing.button).
 #}
 {%- set app = strings[lang or "en"].app %}
-{%- macro t(text) %}{{ text | replace("{price}", site.price) | replace("{additional}", site.additional) | replace("{documents}", site.documents) | replace("{extra}", site.extra) | replace("{app}", app) | safe }}{% endmacro %}
+{%- set pricingPage = strings[lang or "en"].pricingPage %}
+{%- from "fill.njk" import t with context %}
 <section class="hero">
     {%- if hero.badge %}
     <p class="soon-badge">{{ t(hero.badge) }}</p>
@@ -24,7 +22,7 @@ wide: true
     <p>{{ t(hero.text) }}</p>
     <div class="hero-actions">
         <a href="{{ app }}" class="btn btn-lg">{{ t(cta.button) }}</a>
-        <a href="#pricing" class="btn btn-secondary btn-lg">{{ t(hero.pricing) }}</a>
+        <a href="{{ pricingPage }}" class="btn btn-secondary btn-lg">{{ t(hero.pricing) }}</a>
     </div>
     <p class="hero-note">{{ t(hero.note) }}</p>
 </section>
@@ -89,17 +87,6 @@ wide: true
             </div>
             <p class="price-unit">{{ t(pricing.unit) }}</p>
             <p class="price-includes">{{ t(pricing.includes) }}</p>
-            {%- for group in pricing.groups %}
-            <p class="price-group">{{ t(group.title) }}</p>
-            <dl class="price-rows">
-                {%- for row in group.rows %}
-                <div>
-                    <dt>{{ t(row.label) }}</dt>
-                    <dd>{{ t(row.value) }}</dd>
-                </div>
-                {%- endfor %}
-            </dl>
-            {%- endfor %}
             <ul class="checklist">
                 {%- for item in pricing.included %}
                 <li>{{ t(item) }}</li>
@@ -109,33 +96,9 @@ wide: true
             <p class="soon-note">{{ t(pricing.note) }}</p>
             {%- endif %}
             <a href="{{ app }}" class="btn btn-lg">{{ t(pricing.button or cta.button) }}</a>
+            {#- The whole of the pricing, and the calculator, are on the pricing page. #}
+            <a href="{{ pricingPage }}" class="price-more">{{ t(pricing.more) }}</a>
         </div>
-        {#- Worked examples. Each gives a number of legal entities and of documents; the total and
-            the sum behind it are worked out here from the prices in site.json. #}
-        {%- if pricing.examples %}
-        <div class="price-examples">
-            <h3 class="price-examples-title">{{ t(pricing.examples.title) }}</h3>
-            <dl class="price-rows">
-                {%- for example in pricing.examples.list %}
-                {%- set entities = example.entities - 1 %}
-                {%- set documents = example.documents - (site.documents | int) %}
-                {%- set documents = documents if documents > 0 else 0 %}
-                {%- set total = (site.price | float) + entities * (site.additional | float) + documents * (site.extra | float) %}
-                {%- set total = total if total % 1 == 0 else total.toFixed(2) %}
-                <div>
-                    <dt>
-                        {{ t(example.label) }}
-                        {%- if entities or documents %}
-                        <span class="price-sum" dir="ltr">{{ site.price }}{% if entities %} + {{ entities }} × {{ site.additional }}{% endif %}{% if documents %} + {{ documents }} × {{ site.extra }}{% endif %}</span>
-                        {%- endif %}
-                    </dt>
-                    <dd>{{ t(example.value | replace("{total}", total | string)) }}</dd>
-                </div>
-                {%- endfor %}
-            </dl>
-            <p class="price-examples-note">{{ t(pricing.examples.note) }}</p>
-        </div>
-        {%- endif %}
     </div>
 </section>
 

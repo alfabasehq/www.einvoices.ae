@@ -530,7 +530,7 @@ a {
 }
 
 /* What more costs. Each group has a title and its rows, one to a line: what it is on one side,
-   the amount on the other. */
+   the amount on the other. The calculator and the worked examples use the same rows. */
 .price-group {
     margin: 1.5rem 0 0.4rem;
     font-size: 0.8rem;
@@ -566,17 +566,65 @@ a {
     white-space: nowrap;
 }
 
-/* Worked examples under the card: what a customer would pay, with the sum behind each total. */
-.price-examples {
-    max-width: 24rem;
-    margin: 2.5rem auto 0;
+.price-card .checklist {
+    margin-bottom: 1.75rem;
+    text-align: start;
 }
 
-.price-examples-title {
-    margin: 0 0 0.75rem;
-    font-size: 1.1rem;
+/* On the home page, whose card has no rows between the two. */
+.price-includes + .checklist {
+    margin-top: 1.25rem;
 }
 
+.price-card .btn {
+    display: block;
+}
+
+/* Under the button of the home page's card: the link to the pricing page. */
+.price-more {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+/* Pricing page: the price card, and beside it the calculator and the worked examples. They sit
+   one under the other where there is no room for two columns. */
+.pricing-page {
+    border-top: none;
+}
+
+.pricing-page .section-title {
+    font-size: 2.2rem;
+}
+
+.pricing-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem);
+    justify-content: center;
+    align-items: start;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+}
+
+@media (min-width: 54rem) {
+    .pricing-layout {
+        grid-template-columns: 24rem minmax(0, 26rem);
+        gap: 3rem;
+    }
+}
+
+.pricing-subtitle {
+    margin: 0 0 0.9rem;
+    font-size: 1.15rem;
+}
+
+.pricing-footnote {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* The sum behind an amount ("2 × 49"), under its label. Always left to right. */
 .price-sum {
     display: block;
     font-size: 0.85rem;
@@ -586,19 +634,70 @@ a {
     text-align: right;
 }
 
-.price-examples-note {
-    margin: 0;
-    font-size: 0.9rem;
-    color: var(--text-muted);
+/* Calculator. Hidden in the HTML; calculator.js shows it. */
+.calculator {
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-soft);
+    border-radius: 12px;
 }
 
-.price-card .checklist {
-    margin-bottom: 1.75rem;
-    text-align: start;
+.calculator-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 1rem;
 }
 
-.price-card .btn {
+.calculator label {
     display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.calculator input {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.calculator input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.calculator .price-rows {
+    margin: 1.25rem 0 0;
+    border-top-color: var(--accent-soft);
+}
+
+.calculator .price-rows div {
+    border-bottom-color: var(--accent-soft);
+}
+
+.calculator-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.9rem 0 0.25rem;
+    font-weight: 700;
+}
+
+.calculator-total output {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
 }
 
 .not-found-other {

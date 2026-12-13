@@ -1,0 +1,11 @@
+{#
+    t(text) fills in the placeholders in a page's wording. Import it with the page's data:
+    {% from "fill.njk" import t with context %}. Text may hold HTML.
+
+    "{price}", "{additional}", "{documents}" and "{extra}" become the monthly price for the first
+    legal entity, the monthly price for each further one, the documents included across all of a
+    customer's legal entities and the price of each further document before any volume tier lowers
+    it (site.json). "{app}" becomes the address of the app and "{pricing}" the address of the
+    pricing page, both in the page's language (strings.json).
+#}
+{%- macro t(text) %}{{ text | replace("{price}", site.price) | replace("{additional}", site.additional) | replace("{documents}", site.documents) | replace("{extra}", site.tiers[0].price) | replace("{app}", strings[lang or "en"].app) | replace("{pricing}", strings[lang or "en"].pricingPage) | safe }}{% endmacro %}
