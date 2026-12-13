@@ -523,8 +523,14 @@ a {
     color: var(--text-muted);
 }
 
-/* What the price includes, then what more costs. Each group has a title and its rows, one to a
-   line: what it is on one side, the amount on the other. */
+/* What the price includes, in a sentence under it. */
+.price-includes {
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+}
+
+/* What more costs. Each group has a title and its rows, one to a line: what it is on one side,
+   the amount on the other. */
 .price-group {
     margin: 1.5rem 0 0.4rem;
     font-size: 0.8rem;
@@ -558,6 +564,32 @@ a {
     margin: 0;
     font-weight: 700;
     white-space: nowrap;
+}
+
+/* Worked examples under the card: what a customer would pay, with the sum behind each total. */
+.price-examples {
+    max-width: 24rem;
+    margin: 2.5rem auto 0;
+}
+
+.price-examples-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+}
+
+.price-sum {
+    display: block;
+    font-size: 0.85rem;
+}
+
+[dir="rtl"] .price-sum {
+    text-align: right;
+}
+
+.price-examples-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
 }
 
 .price-card .checklist {
