@@ -79,27 +79,6 @@ wide: true
                     prices: { price: site.price, additional: site.additional, documents: site.documents, tiers: site.tiers },
                     labels: calculator.lines
                 } | dump | safe }}</script>
-                {#- Worked examples. Each gives a number of legal entities and of documents; the
-                    total and the sum behind it are worked out from the prices in site.json by the
-                    "bill" filter (eleventy.config.js). #}
-                <div class="price-examples">
-                    <h2 class="pricing-subtitle">{{ t(examples.title) }}</h2>
-                    <dl class="price-rows">
-                        {%- for example in examples.list %}
-                        {%- set bill = example | bill(site) %}
-                        <div>
-                            <dt>
-                                {{ t(example.label) }}
-                                {%- if bill.sum %}
-                                <span class="price-sum" dir="ltr">{{ bill.sum }}</span>
-                                {%- endif %}
-                            </dt>
-                            <dd>{{ t(example.value | replace("{total}", bill.total)) }}</dd>
-                        </div>
-                        {%- endfor %}
-                    </dl>
-                    <p class="pricing-footnote">{{ t(examples.note) }}</p>
-                </div>
             </div>
         </div>
     </div>

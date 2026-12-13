@@ -1,6 +1,6 @@
-// Works out a monthly bill from the prices in src/_data/site.json. Used twice: by the build, for the
-// worked examples on the pricing page (eleventy.config.js), and in the browser, for the calculator
-// on that page (calculator.js). Keep it free of anything only one of the two has.
+// Works out a monthly bill from the prices in src/_data/site.json, for the calculator on the pricing
+// page (calculator.js). The build uses formatNumber too (eleventy.config.js), so keep this file free
+// of anything only a browser has.
 
 // 1000 -> "1,000", 1074.5 -> "1,074.50". Both languages write numbers this way.
 export function formatNumber(value) {

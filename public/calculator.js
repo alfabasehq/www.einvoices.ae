@@ -1,7 +1,6 @@
 // The cost calculator on the pricing page (src/_includes/pricing.njk). The page holds the prices
-// and the wording as JSON in #calculator-data; the calculation itself is shared with the build
-// (bill.js). The calculator is hidden in the HTML and shown here, so without JavaScript the page
-// shows only the worked examples.
+// and the wording as JSON in #calculator-data; the calculation itself is bill.js. The calculator
+// is hidden in the HTML and shown here, so without JavaScript the page shows only the price card.
 import { bill, formatLine, formatNumber } from "./bill.js";
 
 const calculator = document.getElementById("calculator");

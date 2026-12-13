@@ -24,14 +24,14 @@ Pushing to `main` builds and deploys the site (`.github/workflows/pages.yml`).
 | `src/_includes/home.njk` | The home page both of those fill in: hero, how it works, features, deadlines, a short price card and FAQ |
 | `src/pricing.njk` | Wording of the English pricing page (`/pricing/`), as front matter |
 | `src/ar/pricing.njk` | Wording of the Arabic pricing page (`/ar/pricing/`), as front matter |
-| `src/_includes/pricing.njk` | The pricing page both of those fill in: the full price card, the cost calculator and worked examples |
+| `src/_includes/pricing.njk` | The pricing page both of those fill in: the full price card and the cost calculator |
 | `src/_includes/fill.njk` | Fills the placeholders (`{price}` and the others) into the wording of those pages |
 | `src/404.njk` | Not-found page, in both languages because GitHub Pages serves one file for every missing address |
 | `src/_includes/layout.njk` | Page shell: head, header and footer |
 | `src/_data/strings.json` | Header and footer wording in each language, the address of the app (`app`) the buttons open, the address of the pricing page (`pricingPage`), and the wording of the header's Sign In button (`signIn`) |
 | `src/_data/site.json` | Address of this site (`url`), the company behind it (`company`), the support email, the monthly price in AED for the first legal entity (`price`) and for each further one (`additional`), the documents included across all of a customer's legal entities (`documents`) and the price of each further one by volume (`tiers`: each tier runs up to the document `upTo`, the last has no end, and its `price` applies only to the documents inside it) |
 | `public/` | Files copied to the site as they are: stylesheet, icons, `robots.txt`, and the two scripts of the pricing page: `bill.js` works out a monthly bill and `calculator.js` runs the calculator with it |
-| `eleventy.config.js` | Build configuration. Its `bill` filter works out the worked examples with the same `bill.js` |
+| `eleventy.config.js` | Build configuration |
 
 ## Two languages
 
@@ -46,8 +46,7 @@ stylesheet serves both directions.
 
 The price is `price` in `src/_data/site.json`: write `{price}` in the wording of a home or pricing page and it is filled
 in, and likewise `{additional}`, `{documents}` and `{extra}` (the price in the first of `tiers`). On
-the pricing page, the price card's volume rows, the calculator and the totals of the worked examples
-are worked out from `site.json` too. Typed out by hand are the numbers in `description` in the front
+the pricing page, the price card's volume rows and the calculator are worked out from `site.json` too. Typed out by hand are the numbers in `description` in the front
 matter of the home and pricing pages, and the 1,000 in the home pages' FAQ answer about charges per
 invoice, which is where the second tier starts.
 

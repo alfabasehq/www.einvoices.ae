@@ -530,7 +530,7 @@ a {
 }
 
 /* What more costs. Each group has a title and its rows, one to a line: what it is on one side,
-   the amount on the other. The calculator and the worked examples use the same rows. */
+   the amount on the other. The calculator uses the same rows. */
 .price-group {
     margin: 1.5rem 0 0.4rem;
     font-size: 0.8rem;
@@ -587,8 +587,8 @@ a {
     font-weight: 600;
 }
 
-/* Pricing page: the price card, and beside it the calculator and the worked examples. They sit
-   one under the other where there is no room for two columns. */
+/* Pricing page: the price card, and beside it the calculator. They sit one under the other where
+   there is no room for two columns. */
 .pricing-page {
     border-top: none;
 }
@@ -610,6 +610,11 @@ a {
     .pricing-layout {
         grid-template-columns: 24rem minmax(0, 26rem);
         gap: 3rem;
+    }
+
+    /* Without JavaScript the calculator stays hidden, and the card has the page to itself. */
+    .pricing-layout:has(.calculator[hidden]) {
+        grid-template-columns: minmax(0, 24rem);
     }
 }
 
@@ -636,7 +641,6 @@ a {
 
 /* Calculator. Hidden in the HTML; calculator.js shows it. */
 .calculator {
-    margin-bottom: 2.5rem;
     padding: 1.5rem;
     background: var(--accent-wash);
     border: 1px solid var(--accent-soft);
