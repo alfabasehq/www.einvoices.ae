@@ -82,19 +82,23 @@ wide: true
         <h2 class="section-title">{{ t(pricing.title) }}</h2>
         <p class="section-lead">{{ t(pricing.lead) }}</p>
         <div class="price-card">
+            <p class="price-from">{{ t(pricing.from) }}</p>
             <div class="price">
                 <span class="price-currency">{{ t(pricing.currency) }}</span>
                 <span class="price-amount">{{ site.price }}</span>
             </div>
             <p class="price-unit">{{ t(pricing.unit) }}</p>
+            {%- for group in pricing.groups %}
+            <p class="price-group">{{ t(group.title) }}</p>
             <dl class="price-rows">
-                {%- for row in pricing.rows %}
+                {%- for row in group.rows %}
                 <div>
                     <dt>{{ t(row.label) }}</dt>
                     <dd>{{ t(row.value) }}</dd>
                 </div>
                 {%- endfor %}
             </dl>
+            {%- endfor %}
             <ul class="checklist">
                 {%- for item in pricing.included %}
                 <li>{{ t(item) }}</li>

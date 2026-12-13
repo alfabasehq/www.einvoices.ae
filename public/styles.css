@@ -516,9 +516,27 @@ a {
     color: var(--text-muted);
 }
 
-/* The other prices, one to a line: what it is on one side, the amount on the other. */
+/* "From", above the price. */
+.price-from {
+    margin: 0 0 0.4rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* What the price includes, then what more costs. Each group has a title and its rows, one to a
+   line: what it is on one side, the amount on the other. */
+.price-group {
+    margin: 1.5rem 0 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: start;
+    color: var(--text-muted);
+}
+
 .price-rows {
-    margin: 1.5rem 0 1.25rem;
+    margin: 0 0 1.25rem;
     border-top: 1px solid var(--border);
     text-align: start;
 }

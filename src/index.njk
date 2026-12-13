@@ -80,22 +80,30 @@ deadlines:
     that apply to you with the <a href="https://mof.gov.ae">Ministry of Finance</a>.
 pricing:
   title: Pricing
-  lead: One plan. {documents} invoices or credit notes a month are included, shared across all your legal entities.
+  lead: One plan. Pay more only when you add legal entities or send more than the plan includes.
+  from: From
   currency: AED
-  unit: per month for your first legal entity
-  rows:
-    - label: Each further legal entity
-      value: AED {additional} / month
-    - label: Invoices and credit notes included
-      value: "{documents} / month"
-    - label: Each further invoice or credit note
-      value: AED {extra}
+  unit: per month
+  groups:
+    - title: Includes
+      rows:
+        - label: Legal entities
+          value: "1"
+        - label: Invoices or credit notes
+          value: "{documents} / month"
+    - title: If you need more
+      rows:
+        - label: Each additional legal entity
+          value: AED {additional} / month
+        - label: Each additional invoice or credit note
+          value: AED {extra}
   included:
     - Sending invoices and credit notes
     - E-invoices in the PINT AE format
     - Free testing in the sandbox
     - Support by email
   note: >-
+    The {documents} included invoices or credit notes are shared across all your legal entities.
     Testing in the sandbox is free. You pay only to send live. Prices exclude VAT. Volume pricing
     for sending more invoices and credit notes is coming soon.
   button: Subscribe
