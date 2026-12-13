@@ -12,11 +12,19 @@ pricing:
   currency: AED
   unit: per month
   includes: Includes 1 legal entity and {documents} invoices or credit notes a month.
-  groups:
-    - title: If you need more
-      rows:
-        - label: Each additional legal entity
-          value: AED {additional} / month
+  included:
+    - Sending invoices and credit notes
+    - E-invoices in the PINT AE format
+    - Free testing in the sandbox
+    - Support by email
+  note: Testing in the sandbox is free. You pay only to send live. Prices exclude VAT.
+  button: Subscribe
+# The card beside the plan: what more than the plan includes costs.
+rates:
+  title: If you need more
+  rows:
+    - label: Each additional legal entity
+      value: AED {additional} / month
   # One row to a volume tier in src/_data/site.json. {from} and {to} are the first and last document
   # of a tier, {above} the last document of the tier before it, {rate} the price of each.
   tiers:
@@ -24,16 +32,9 @@ pricing:
     range: "{from} to {to}"
     above: Above {above}
     value: AED {rate} each
-  included:
-    - Sending invoices and credit notes
-    - E-invoices in the PINT AE format
-    - Free testing in the sandbox
-    - Support by email
   note: >-
     The {documents} included invoices or credit notes are shared across all your legal entities.
-    Each price for additional ones applies only to those within its range. Testing in the sandbox
-    is free. You pay only to send live. Prices exclude VAT.
-  button: Subscribe
+    Each price for additional ones applies only to those within its range.
 # The calculator works the cost out in the browser (public/calculator.js). `lines` names the lines
 # of its sum; {amount} in `amount` is the number.
 calculator:

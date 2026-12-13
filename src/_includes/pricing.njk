@@ -7,6 +7,9 @@ wide: true
     (src/pricing.njk in English, src/ar/pricing.njk in Arabic), so the two languages always have the
     same structure. The prices come from site.json; see fill.njk for the placeholders the wording
     may hold.
+
+    Two cards side by side, the plan and what more costs, and the calculator across the page under
+    them.
 #}
 {%- set app = strings[lang or "en"].app %}
 {%- from "fill.njk" import t with context %}
@@ -23,29 +26,6 @@ wide: true
                 </div>
                 <p class="price-unit">{{ t(pricing.unit) }}</p>
                 <p class="price-includes">{{ t(pricing.includes) }}</p>
-                {%- for group in pricing.groups %}
-                <p class="price-group">{{ t(group.title) }}</p>
-                <dl class="price-rows">
-                    {%- for row in group.rows %}
-                    <div>
-                        <dt>{{ t(row.label) }}</dt>
-                        <dd>{{ t(row.value) }}</dd>
-                    </div>
-                    {%- endfor %}
-                </dl>
-                {%- endfor %}
-                {#- The price of each further document, one row to a volume tier (site.json). A tier
-                    starts one document after the tier before it ends; the last has no end. #}
-                <p class="price-group">{{ t(pricing.tiers.title) }}</p>
-                <dl class="price-rows">
-                    {%- for tier in site.tiers %}
-                    {%- set after = site.documents | int if loop.first else site.tiers[loop.index0 - 1].upTo %}
-                    <div>
-                        <dt>{{ t(pricing.tiers.range if tier.upTo else pricing.tiers.above) | replace("{from}", (after + 1) | number) | replace("{to}", tier.upTo | number) | replace("{above}", after | number) }}</dt>
-                        <dd>{{ t(pricing.tiers.value) | replace("{rate}", tier.price) }}</dd>
-                    </div>
-                    {%- endfor %}
-                </dl>
                 <ul class="checklist">
                     {%- for item in pricing.included %}
                     <li>{{ t(item) }}</li>
@@ -54,9 +34,33 @@ wide: true
                 <p class="soon-note">{{ t(pricing.note) }}</p>
                 <a href="{{ app }}" class="btn btn-lg">{{ t(pricing.button) }}</a>
             </div>
-            <div class="pricing-side">
-                {#- The calculator: public/calculator.js fills it in and shows it. #}
-                <div class="calculator" id="calculator" hidden>
+            <div class="rates">
+                <h2 class="pricing-subtitle">{{ t(rates.title) }}</h2>
+                <dl class="price-rows">
+                    {%- for row in rates.rows %}
+                    <div>
+                        <dt>{{ t(row.label) }}</dt>
+                        <dd>{{ t(row.value) }}</dd>
+                    </div>
+                    {%- endfor %}
+                </dl>
+                {#- The price of each further document, one row to a volume tier (site.json). A tier
+                    starts one document after the tier before it ends; the last has no end. #}
+                <p class="price-group">{{ t(rates.tiers.title) }}</p>
+                <dl class="price-rows">
+                    {%- for tier in site.tiers %}
+                    {%- set after = site.documents | int if loop.first else site.tiers[loop.index0 - 1].upTo %}
+                    <div>
+                        <dt>{{ t(rates.tiers.range if tier.upTo else rates.tiers.above) | replace("{from}", (after + 1) | number) | replace("{to}", tier.upTo | number) | replace("{above}", after | number) }}</dt>
+                        <dd>{{ t(rates.tiers.value) | replace("{rate}", tier.price) }}</dd>
+                    </div>
+                    {%- endfor %}
+                </dl>
+                <p class="pricing-footnote">{{ t(rates.note) }}</p>
+            </div>
+            {#- The calculator: public/calculator.js fills it in and shows it. #}
+            <div class="calculator" id="calculator" hidden>
+                <div>
                     <h2 class="pricing-subtitle">{{ t(calculator.title) }}</h2>
                     <div class="calculator-fields">
                         <label>
@@ -68,6 +72,8 @@ wide: true
                             <input type="number" id="calculator-documents" min="0" step="1" value="{{ site.documents }}" inputmode="numeric">
                         </label>
                     </div>
+                </div>
+                <div>
                     <dl class="price-rows" id="calculator-lines"></dl>
                     <p class="calculator-total">
                         <span>{{ t(calculator.total) }}</span>
@@ -75,11 +81,11 @@ wide: true
                     </p>
                     <p class="pricing-footnote">{{ t(calculator.note) }}</p>
                 </div>
-                <script type="application/json" id="calculator-data">{{ {
-                    prices: { price: site.price, additional: site.additional, documents: site.documents, tiers: site.tiers },
-                    labels: calculator.lines
-                } | dump | safe }}</script>
             </div>
+            <script type="application/json" id="calculator-data">{{ {
+                prices: { price: site.price, additional: site.additional, documents: site.documents, tiers: site.tiers },
+                labels: calculator.lines
+            } | dump | safe }}</script>
         </div>
     </div>
 </section>

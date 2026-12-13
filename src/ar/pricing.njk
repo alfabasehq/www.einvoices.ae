@@ -12,11 +12,19 @@ pricing:
   currency: درهمًا
   unit: شهريًا
   includes: تشمل كيانًا قانونيًا واحدًا و{documents} فاتورة أو إشعار دائن شهريًا.
-  groups:
-    - title: إذا احتجت إلى أكثر
-      rows:
-        - label: كل كيان قانوني إضافي
-          value: "{additional} درهمًا شهريًا"
+  included:
+    - إرسال الفواتير والإشعارات الدائنة
+    - فواتير إلكترونية بصيغة PINT AE
+    - تجربة مجانية في البيئة التجريبية
+    - دعم عبر البريد الإلكتروني
+  note: التجربة في البيئة التجريبية مجانية. تدفع مقابل الإرسال الفعلي فقط. الأسعار لا تشمل ضريبة القيمة المضافة.
+  button: اشترك
+# The card beside the plan: what more than the plan includes costs.
+rates:
+  title: إذا احتجت إلى أكثر
+  rows:
+    - label: كل كيان قانوني إضافي
+      value: "{additional} درهمًا شهريًا"
   # One row to a volume tier in src/_data/site.json. {from} and {to} are the first and last document
   # of a tier, {above} the last document of the tier before it, {rate} the price of each.
   tiers:
@@ -24,16 +32,9 @@ pricing:
     range: من {from} إلى {to}
     above: أكثر من {above}
     value: "{rate} درهم لكل منها"
-  included:
-    - إرسال الفواتير والإشعارات الدائنة
-    - فواتير إلكترونية بصيغة PINT AE
-    - تجربة مجانية في البيئة التجريبية
-    - دعم عبر البريد الإلكتروني
   note: >-
     الفواتير والإشعارات الدائنة المشمولة ({documents} شهريًا) مشتركة بين جميع كياناتك القانونية.
-    يُطبَّق كل سعر للإضافي منها على ما يقع ضمن شريحته فقط. التجربة في البيئة التجريبية مجانية. تدفع
-    مقابل الإرسال الفعلي فقط. الأسعار لا تشمل ضريبة القيمة المضافة.
-  button: اشترك
+    يُطبَّق كل سعر للإضافي منها على ما يقع ضمن شريحته فقط.
 # The calculator works the cost out in the browser (public/calculator.js). `lines` names the lines
 # of its sum; {amount} in `amount` is the number. The amounts use the abbreviation د.إ because the
 # Arabic word for the currency changes with the number.

@@ -587,8 +587,9 @@ a {
     font-weight: 600;
 }
 
-/* Pricing page: the price card, and beside it the calculator. They sit one under the other where
-   there is no room for two columns. */
+/* Pricing page: two cards of the same height side by side, the plan and what more costs, and the
+   calculator across the page under them. All three sit one under the other where there is no room
+   for two columns. */
 .pricing-page {
     border-top: none;
 }
@@ -599,23 +600,45 @@ a {
 
 .pricing-layout {
     display: grid;
-    grid-template-columns: minmax(0, 24rem);
+    grid-template-columns: minmax(0, 26rem);
     justify-content: center;
-    align-items: start;
-    gap: 2.5rem;
+    gap: 1.5rem;
     margin-top: 2.5rem;
 }
 
 @media (min-width: 54rem) {
     .pricing-layout {
-        grid-template-columns: 24rem minmax(0, 26rem);
-        gap: 3rem;
+        grid-template-columns: repeat(2, minmax(0, 26rem));
     }
+}
 
-    /* Without JavaScript the calculator stays hidden, and the card has the page to itself. */
-    .pricing-layout:has(.calculator[hidden]) {
-        grid-template-columns: minmax(0, 24rem);
-    }
+/* Both cards keep their last line at the bottom, whichever of the two is the taller. */
+.pricing-layout .price-card,
+.rates {
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-layout .price-card {
+    max-width: none;
+    margin: 0;
+}
+
+.pricing-layout .price-card .btn,
+.rates .pricing-footnote {
+    margin-top: auto;
+}
+
+.rates {
+    padding: 2.25rem 2rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--border);
+    border-radius: 12px;
+}
+
+.rates .price-group {
+    margin-top: 0.75rem;
 }
 
 .pricing-subtitle {
@@ -639,12 +662,27 @@ a {
     text-align: right;
 }
 
-/* Calculator. Hidden in the HTML; calculator.js shows it. */
+/* Calculator. Hidden in the HTML; calculator.js shows it. What the visitor enters is on one side
+   and the sum on the other, where there is room. */
 .calculator {
-    padding: 1.5rem;
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem;
     background: var(--accent-wash);
     border: 1px solid var(--accent-soft);
     border-radius: 12px;
+}
+
+.calculator[hidden] {
+    display: none;
+}
+
+@media (min-width: 54rem) {
+    .calculator {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3.5rem;
+    }
 }
 
 .calculator-fields {
@@ -680,7 +718,7 @@ a {
 }
 
 .calculator .price-rows {
-    margin: 1.25rem 0 0;
+    margin: 0;
     border-top-color: var(--accent-soft);
 }
 
